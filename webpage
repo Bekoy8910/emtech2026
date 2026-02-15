@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmTech | Emerging Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    overflow:hidden;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1c92d2);
+    background-size:400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.section{
+    display:none;
+    width:90%;
+    max-width:900px;
+}
+
+.active{
+    display:block;
+}
+
+.container{
+    background:rgba(0,0,0,0.5);
+    padding:50px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 40px rgba(0,0,0,0.6);
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.1rem;
+    margin-bottom:20px;
+}
+
+button{
+    padding:10px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    margin:8px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+.facebook-icon{
+    font-size:70px;
+    color:#1877F2;
+    margin:20px 0;
+    transition:0.3s;
+}
+
+.facebook-icon:hover{
+    transform:scale(1.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="section active">
+<div class="container">
+<h1>Welcome to EmTech</h1>
+<p>Exploring Emerging Technologies of the Future.</p>
+<button onclick="showExplore()">Explore Now</button>
+</div>
+</div>
+
+<!-- EXPLORE -->
+<div id="explore" class="section">
+<div class="container">
+<h1>Explore</h1>
+<p>AI, Robotics, Cloud Computing and more.</p>
+<button onclick="showActivity()">Activity</button>
+<button onclick="showHome()">Back Home</button>
+</div>
+</div>
+
+<!-- ACTIVITY -->
+<div id="activity" class="section">
+<div class="container">
+<h1>Activity</h1>
+
+<button onclick="showPerformance()">Performance Task</button>
+<button onclick="showModules()">Modules</button>
+<button onclick="showWebpages()">Webpages</button>
+
+<br><br>
+<button onclick="showExplore()">Back to Explore</button>
+<button onclick="showHome()">Back Home</button>
+</div>
+</div>
+
+<!-- PERFORMANCE TASK PAGE -->
+<div id="performance" class="section">
+<div class="container">
+<h1>Performance Task 📘</h1>
+<p>This section contains your practical activities and project outputs.</p>
+
+<a href="https://www.facebook.com/angelitomcutab" target="_blank">
+    <i class="fab fa-facebook facebook-icon"></i>
+</a>
+
+<p>Visit our Facebook page for updates.</p>
+
+<button onclick="showActivity()">Back to Activity</button>
+</div>
+</div>
+
+<!-- MODULES PAGE -->
+<div id="modules" class="section">
+<div class="container">
+<h1>Modules 📚</h1>
+<p>Here you can place your learning modules and lessons.</p>
+<button onclick="showActivity()">Back to Activity</button>
+</div>
+</div>
+
+<!-- WEBPAGES PAGE -->
+<div id="webpages" class="section">
+<div class="container">
+<h1>Webpages 🌐</h1>
+<p>This section showcases your created web projects and designs.</p>
+<button onclick="showActivity()">Back to Activity</button>
+</div>
+</div>
+
+<script>
+function hideAll(){
+document.getElementById("home").classList.remove("active");
+document.getElementById("explore").classList.remove("active");
+document.getElementById("activity").classList.remove("active");
+document.getElementById("performance").classList.remove("active");
+document.getElementById("modules").classList.remove("active");
+document.getElementById("webpages").classList.remove("active");
+}
+
+function showHome(){hideAll();document.getElementById("home").classList.add("active");}
+function showExplore(){hideAll();document.getElementById("explore").classList.add("active");}
+function showActivity(){hideAll();document.getElementById("activity").classList.add("active");}
+function showPerformance(){hideAll();document.getElementById("performance").classList.add("active");}
+function showModules(){hideAll();document.getElementById("modules").classList.add("active");}
+function showWebpages(){hideAll();document.getElementById("webpages").classList.add("active");}
+</script>
+
+</body>
+</html>
